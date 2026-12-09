@@ -102,11 +102,14 @@ function statusBadge(status) {
 }
 
 function estimateAction(item) {
-  if (item.status === "Sent") {
-    return `<button class="small-btn" data-won="${item.id}">Mark won</button>`;
-  }
+  const wonButton = item.status === "Sent"
+    ? `<button class="small-btn" data-won="${item.id}">Mark won</button>`
+    : "";
 
-  return `<span style="color:#778297">—</span>`;
+  return `
+    ${wonButton}
+    <button class="small-btn" data-delete="${item.id}">Delete</button>
+  `;
 }
 
 function createRows(items, includeDate = false) {
@@ -315,6 +318,21 @@ document.getElementById("saveBtn").addEventListener("click", () => {
 document.getElementById("estimateSearch").addEventListener("input", renderEstimates);
 
 document.addEventListener("click", event => {
+  const deleteButton = event.target.closest("[data-delete]");
+
+  if (deleteButton) {
+    const id = Number(deleteButton.dataset.delete);
+    const confirmed = confirm("Are you sure you want to delete this estimate?");
+
+    if (confirmed) {
+      estimates = estimates.filter(item => Number(item.id) !== id);
+      save();
+      render();
+    }
+
+    return;
+  }
+
   const wonButton = event.target.closest("[data-won]");
 
   if (wonButton) {
