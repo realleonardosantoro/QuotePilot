@@ -1,0 +1,275 @@
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">Q</div>
+      <div>
+        <strong>QuotePilot</strong>
+        <span>BUSINESS MANAGEMENT</span>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <button class="nav active" data-page="dashboard">
+        <span>▦</span> Dashboard
+      </button>
+      <button class="nav" data-page="estimates">
+        <span>▤</span> Estimates
+      </button>
+      <button class="nav" data-page="customers">
+        <span>♙</span> Customers
+      </button>
+      <button class="nav" data-page="settings">
+        <span>⚙</span> Settings
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="profile-avatar">NL</div>
+      <div class="profile-info">
+        <strong>Northline Landscaping</strong>
+        <span>Business workspace</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="dashboardPage" class="page">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">OVERVIEW</div>
+          <h1>Dashboard</h1>
+          <p>Here's what's happening with your business.</p>
+        </div>
+        <button class="primary-btn" id="newEstimate">+ New estimate</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>Open estimates</span>
+          <h2 id="openCount">0</h2>
+          <small>Awaiting customer response</small>
+        </div>
+        <div class="stat-card">
+          <span>Follow-ups due</span>
+          <h2 id="followCount">0</h2>
+          <small>Customers to contact</small>
+        </div>
+        <div class="stat-card">
+          <span>Won estimates</span>
+          <h2 id="wonCount">0</h2>
+          <small>Accepted by customers</small>
+        </div>
+        <div class="stat-card">
+          <span>Pipeline value</span>
+          <h2 id="revenue">$0</h2>
+          <small>Value of open estimates</small>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Follow-ups needed</h3>
+              <p>Estimates that need your attention</p>
+            </div>
+            <span class="panel-tag">ACTION REQUIRED</span>
+          </div>
+          <div id="followUpList"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Business snapshot</h3>
+              <p>Your estimate performance</p>
+            </div>
+          </div>
+          <div class="snapshot-row">
+            <span>Accepted estimates</span>
+            <strong id="acceptedRate">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+          <div class="snapshot-note">
+            Based on estimates currently recorded.
+          </div>
+          <div class="snapshot-divider"></div>
+          <div class="snapshot-row">
+            <span>Total estimates</span>
+            <strong id="totalCount">0</strong>
+          </div>
+          <div class="snapshot-row">
+            <span>Total accepted value</span>
+            <strong id="wonRevenue">$0</strong>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Recent estimates</h3>
+            <p>Your latest customer quotes</p>
+          </div>
+          <button class="text-btn" data-goto="estimates">View all →</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Project</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="estimateTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="estimatesPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">WORKSPACE</div>
+          <h1>Estimates</h1>
+          <p>Manage and track your customer quotes.</p>
+        </div>
+        <button class="primary-btn newEstimateButton">+ New estimate</button>
+      </header>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>All estimates</h3>
+            <p>Every quote in your business</p>
+          </div>
+          <input id="estimateSearch" class="search-input" placeholder="Search estimates...">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Project</th>
+                <th>Amount</th>
+                <th>Follow-up date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="allEstimatesTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="customersPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">WORKSPACE</div>
+          <h1>Customers</h1>
+          <p>Keep track of the people behind your projects.</p>
+        </div>
+      </header>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Customer directory</h3>
+            <p>Customers from your saved estimates</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Estimates</th>
+                <th>Total quoted</th>
+                <th>Accepted</th>
+              </tr>
+            </thead>
+            <tbody id="customerTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="settingsPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PREFERENCES</div>
+          <h1>Settings</h1>
+          <p>Manage your QuotePilot workspace.</p>
+        </div>
+      </header>
+
+      <section class="panel settings-panel">
+        <h3>Business profile</h3>
+        <p class="settings-description">Example workspace information for this prototype.</p>
+        <label>Business name</label>
+        <input value="Northline Landscaping" disabled>
+        <label>Industry</label>
+        <input value="Landscaping & Outdoor Services" disabled>
+        <label>Application</label>
+        <input value="QuotePilot prototype" disabled>
+        <p class="settings-footnote">Your estimates are currently saved in this browser only.</p>
+      </section>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">NEW RECORD</div>
+        <h2>New estimate</h2>
+        <p>Add a quote to your business pipeline.</p>
+      </div>
+      <button id="closeModal" class="close-btn">×</button>
+    </div>
+
+    <label for="customerInput">Customer name</label>
+    <input id="customerInput" placeholder="e.g. Michael Thompson">
+
+    <label for="projectInput">Project description</label>
+    <input id="projectInput" placeholder="e.g. Lawn renovation">
+
+    <label for="amountInput">Estimate amount ($)</label>
+    <input id="amountInput" type="number" min="0.01" step="0.01" placeholder="2500">
+
+    <label for="dateInput">Follow-up date</label>
+    <input id="dateInput" type="date">
+
+    <div class="modal-actions">
+      <button id="cancelBtn" class="secondary-btn">Cancel</button>
+      <button id="saveBtn" class="primary-btn">Save estimate</button>
+    </div>
+  </div>
+</div>
+
+<div id="followModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">CUSTOMER FOLLOW-UP</div>
+        <h2>Follow-up message</h2>
+        <p>A suggested message you can use.</p>
+      </div>
+      <button id="closeFollow" class="close-btn">×</button>
+    </div>
+    <div id="followMessage" class="message-box"></div>
+    <div class="modal-actions">
+      <button id="closeFollowBtn" class="secondary-btn">Close</button>
+      <button id="copyMessage" class="primary-btn">Copy message</button>
+    </div>
+  </div>
+</div>
