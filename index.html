@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,10 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <div class="app">
+
+  <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-icon">Q</div>
@@ -18,19 +22,22 @@
     </div>
 
     <div class="nav-label">WORKSPACE</div>
+
     <nav>
-      <button class="nav active" data-page="dashboard">
-        <span>▦</span> Dashboard
-      </button>
-      <button class="nav" data-page="estimates">
-        <span>▤</span> Estimates
-      </button>
-      <button class="nav" data-page="customers">
-        <span>♙</span> Customers
-      </button>
-      <button class="nav" data-page="settings">
-        <span>⚙</span> Settings
-      </button>
+      <button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav" data-page="estimates"><span>▤</span> Estimates</button>
+      <button class="nav" data-page="customers"><span>♙</span> Customers</button>
+      <button class="nav" data-page="calendar"><span>▦</span> Calendar</button>
+      <button class="nav" data-page="jobs"><span>▣</span> Jobs</button>
+      <button class="nav" data-page="invoices"><span>▤</span> Invoices</button>
+      <button class="nav" data-page="services"><span>✿</span> Services</button>
+      <button class="nav" data-page="reports"><span>▥</span> Reports</button>
+    </nav>
+
+    <div class="nav-label">PREFERENCES</div>
+
+    <nav>
+      <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
     </nav>
 
     <div class="sidebar-bottom">
@@ -42,7 +49,10 @@
     </div>
   </aside>
 
+  <!-- MAIN CONTENT -->
   <main class="main">
+
+    <!-- DASHBOARD -->
     <section id="dashboardPage" class="page">
       <header class="topbar">
         <div>
@@ -102,9 +112,7 @@
           <div class="progress-track">
             <div id="progressBar"></div>
           </div>
-          <div class="snapshot-note">
-            Based on estimates currently recorded.
-          </div>
+          <div class="snapshot-note">Based on estimates currently recorded.</div>
           <div class="snapshot-divider"></div>
           <div class="snapshot-row">
             <span>Total estimates</span>
@@ -142,6 +150,7 @@
       </section>
     </section>
 
+    <!-- ESTIMATES -->
     <section id="estimatesPage" class="page hidden">
       <header class="topbar">
         <div>
@@ -178,21 +187,24 @@
       </section>
     </section>
 
+    <!-- CUSTOMERS -->
     <section id="customersPage" class="page hidden">
       <header class="topbar">
         <div>
           <div class="eyebrow">WORKSPACE</div>
           <h1>Customers</h1>
-          <p>Keep track of the people behind your projects.</p>
+          <p>Manage your customer relationships.</p>
         </div>
+        <button class="primary-btn" data-open="customerModal">+ Add customer</button>
       </header>
 
       <section class="panel table-panel">
         <div class="panel-heading">
           <div>
             <h3>Customer directory</h3>
-            <p>Customers from your saved estimates</p>
+            <p>Your saved business customers</p>
           </div>
+          <input class="search-input" id="customerSearch" placeholder="Search customers...">
         </div>
         <div class="table-wrap">
           <table>
@@ -210,30 +222,343 @@
       </section>
     </section>
 
+    <!-- CALENDAR -->
+    <section id="calendarPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">SCHEDULING</div>
+          <h1>Calendar</h1>
+          <p>Organize appointments, jobs and follow-ups.</p>
+        </div>
+        <button class="primary-btn" data-open="eventModal">+ New event</button>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Upcoming schedule</h3>
+            <p>Your upcoming business activities</p>
+          </div>
+        </div>
+        <div id="calendarEvents" class="empty-state">
+          No scheduled events yet.
+        </div>
+      </section>
+    </section>
+
+    <!-- JOBS -->
+    <section id="jobsPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">OPERATIONS</div>
+          <h1>Jobs</h1>
+          <p>Track your landscaping projects from start to finish.</p>
+        </div>
+        <button class="primary-btn" data-open="jobModal">+ New job</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>Upcoming jobs</span>
+          <h2 id="upcomingJobs">0</h2>
+          <small>Scheduled projects</small>
+        </div>
+        <div class="stat-card">
+          <span>Active jobs</span>
+          <h2 id="activeJobs">0</h2>
+          <small>Currently underway</small>
+        </div>
+        <div class="stat-card">
+          <span>Completed jobs</span>
+          <h2 id="completedJobs">0</h2>
+          <small>Finished projects</small>
+        </div>
+      </div>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Job directory</h3>
+            <p>All scheduled and active work</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Customer</th>
+                <th>Start date</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="jobsTable">
+              <tr><td colspan="6">No jobs added yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- INVOICES -->
+    <section id="invoicesPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">FINANCIALS</div>
+          <h1>Invoices</h1>
+          <p>Create invoices and track customer payments.</p>
+        </div>
+        <button class="primary-btn" data-open="invoiceModal">+ New invoice</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>Total invoiced</span>
+          <h2 id="totalInvoiced">$0</h2>
+          <small>All recorded invoices</small>
+        </div>
+        <div class="stat-card">
+          <span>Outstanding</span>
+          <h2 id="outstandingInvoices">$0</h2>
+          <small>Awaiting payment</small>
+        </div>
+        <div class="stat-card">
+          <span>Paid</span>
+          <h2 id="paidInvoices">$0</h2>
+          <small>Payments received</small>
+        </div>
+      </div>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Invoice records</h3>
+            <p>Track payments and outstanding balances</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Customer</th>
+                <th>Due date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="invoicesTable">
+              <tr><td colspan="6">No invoices added yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="servicesPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">BUSINESS CATALOG</div>
+          <h1>Services</h1>
+          <p>Manage your landscaping services and pricing.</p>
+        </div>
+        <button class="primary-btn" data-open="serviceModal">+ Add service</button>
+      </header>
+
+      <section class="panel table-panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Your services</h3>
+            <p>Services offered by your business</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Description</th>
+                <th>Starting price</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTable">
+              <tr><td colspan="4">No services added yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reportsPage" class="page hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">BUSINESS INTELLIGENCE</div>
+          <h1>Reports</h1>
+          <p>Understand your business performance.</p>
+        </div>
+      </header>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>Total estimates</span>
+          <h2 id="reportEstimates">0</h2>
+          <small>All recorded quotes</small>
+        </div>
+        <div class="stat-card">
+          <span>Accepted value</span>
+          <h2 id="reportRevenue">$0</h2>
+          <small>Accepted estimates</small>
+        </div>
+        <div class="stat-card">
+          <span>Acceptance rate</span>
+          <h2 id="reportRate">0%</h2>
+          <small>Estimates accepted</small>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>Business performance</h3>
+            <p>Your current estimate statistics</p>
+          </div>
+        </div>
+        <div class="snapshot-row">
+          <span>Open estimate value</span>
+          <strong id="reportPipeline">$0</strong>
+        </div>
+        <div class="snapshot-row">
+          <span>Accepted estimate value</span>
+          <strong id="reportWon">$0</strong>
+        </div>
+        <div class="snapshot-row">
+          <span>Total customers</span>
+          <strong id="reportCustomers">0</strong>
+        </div>
+      </section>
+    </section>
+
+    <!-- SETTINGS -->
     <section id="settingsPage" class="page hidden">
       <header class="topbar">
         <div>
           <div class="eyebrow">PREFERENCES</div>
           <h1>Settings</h1>
-          <p>Manage your QuotePilot workspace.</p>
+          <p>Manage your business and QuotePilot preferences.</p>
         </div>
+        <button class="primary-btn" id="saveSettings">Save settings</button>
       </header>
 
       <section class="panel settings-panel">
         <h3>Business profile</h3>
-        <p class="settings-description">Example workspace information for this prototype.</p>
-        <label>Business name</label>
-        <input value="Northline Landscaping" disabled>
-        <label>Industry</label>
-        <input value="Landscaping & Outdoor Services" disabled>
-        <label>Application</label>
-        <input value="QuotePilot prototype" disabled>
-        <p class="settings-footnote">Your estimates are currently saved in this browser only.</p>
+        <p class="settings-description">Manage your company's information.</p>
+
+        <label for="businessName">Business name</label>
+        <input id="businessName" value="Northline Landscaping" placeholder="Business name">
+
+        <label for="businessIndustry">Industry</label>
+        <input id="businessIndustry" value="Landscaping & Outdoor Services">
+
+        <label for="businessEmail">Business email</label>
+        <input id="businessEmail" type="email" placeholder="business@example.com">
+
+        <label for="businessPhone">Business phone</label>
+        <input id="businessPhone" type="tel" placeholder="Business phone number">
+
+        <label for="businessAddress">Business address</label>
+        <input id="businessAddress" placeholder="Business address">
+
+        <label for="businessWebsite">Website</label>
+        <input id="businessWebsite" type="url" placeholder="https://example.com">
+      </section>
+
+      <section class="panel settings-panel">
+        <h3>Branding</h3>
+        <p class="settings-description">Customize how your business appears.</p>
+
+        <label for="brandLogo">Logo image URL</label>
+        <input id="brandLogo" type="url" placeholder="Paste your logo URL">
+
+        <label for="brandColor">Accent color</label>
+        <input id="brandColor" type="color" value="#8b7cf6">
+      </section>
+
+      <section class="panel settings-panel">
+        <h3>Estimate preferences</h3>
+        <p class="settings-description">Set your default quote preferences.</p>
+
+        <label for="defaultValidity">Default estimate validity (days)</label>
+        <input id="defaultValidity" type="number" min="1" value="30">
+
+        <label for="defaultTerms">Default payment terms</label>
+        <select id="defaultTerms">
+          <option value="Due upon receipt">Due upon receipt</option>
+          <option value="Net 7">Net 7</option>
+          <option value="Net 15">Net 15</option>
+          <option value="Net 30">Net 30</option>
+        </select>
+
+        <label for="defaultCurrency">Currency</label>
+        <select id="defaultCurrency">
+          <option value="USD">USD - US Dollar</option>
+          <option value="EUR">EUR - Euro</option>
+          <option value="GBP">GBP - British Pound</option>
+          <option value="CAD">CAD - Canadian Dollar</option>
+        </select>
+      </section>
+
+      <section class="panel settings-panel">
+        <h3>Notifications</h3>
+        <p class="settings-description">Choose which reminders you want enabled.</p>
+
+        <label class="setting-toggle">
+          <span>Estimate follow-up reminders</span>
+          <input id="followNotifications" type="checkbox" checked>
+        </label>
+
+        <label class="setting-toggle">
+          <span>Upcoming job reminders</span>
+          <input id="jobNotifications" type="checkbox" checked>
+        </label>
+
+        <label class="setting-toggle">
+          <span>Invoice due reminders</span>
+          <input id="invoiceNotifications" type="checkbox" checked>
+        </label>
+      </section>
+
+      <section class="panel settings-panel">
+        <h3>Appearance</h3>
+        <p class="settings-description">Customize your workspace experience.</p>
+
+        <label for="appearanceMode">Theme</label>
+        <select id="appearanceMode">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+          <option value="system">System default</option>
+        </select>
+      </section>
+
+      <section class="panel settings-panel">
+        <h3>Account and data</h3>
+        <p class="settings-description">Your current prototype information.</p>
+        <p class="settings-footnote">
+          QuotePilot currently stores estimates in this browser.
+          Online accounts and cloud synchronization will be added later.
+        </p>
       </section>
     </section>
+
   </main>
 </div>
 
+<!-- NEW ESTIMATE MODAL -->
 <div id="modal" class="modal hidden">
   <div class="modal-content">
     <div class="modal-top">
@@ -264,6 +589,7 @@
   </div>
 </div>
 
+<!-- FOLLOW-UP MODAL -->
 <div id="followModal" class="modal hidden">
   <div class="modal-content">
     <div class="modal-top">
@@ -281,6 +607,144 @@
     </div>
   </div>
 </div>
+
+<!-- CUSTOMER MODAL -->
+<div id="customerModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">CUSTOMER DIRECTORY</div>
+        <h2>Add customer</h2>
+        <p>Add a new business customer.</p>
+      </div>
+      <button class="close-btn" data-close="customerModal">×</button>
+    </div>
+    <label for="newCustomerName">Customer name</label>
+    <input id="newCustomerName" placeholder="Customer name">
+    <label for="newCustomerEmail">Email</label>
+    <input id="newCustomerEmail" type="email" placeholder="Email address">
+    <label for="newCustomerPhone">Phone</label>
+    <input id="newCustomerPhone" type="tel" placeholder="Phone number">
+    <label for="newCustomerAddress">Address</label>
+    <input id="newCustomerAddress" placeholder="Customer address">
+    <div class="modal-actions">
+      <button class="secondary-btn" data-close="customerModal">Cancel</button>
+      <button class="primary-btn" id="saveCustomer">Save customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- EVENT MODAL -->
+<div id="eventModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">SCHEDULING</div>
+        <h2>New event</h2>
+        <p>Add an appointment or reminder.</p>
+      </div>
+      <button class="close-btn" data-close="eventModal">×</button>
+    </div>
+    <label for="eventTitle">Event title</label>
+    <input id="eventTitle" placeholder="e.g. Customer consultation">
+    <label for="eventDate">Date</label>
+    <input id="eventDate" type="date">
+    <label for="eventTime">Time</label>
+    <input id="eventTime" type="time">
+    <label for="eventNotes">Notes</label>
+    <textarea id="eventNotes" placeholder="Event details"></textarea>
+    <div class="modal-actions">
+      <button class="secondary-btn" data-close="eventModal">Cancel</button>
+      <button class="primary-btn" id="saveEvent">Save event</button>
+    </div>
+  </div>
+</div>
+
+<!-- JOB MODAL -->
+<div id="jobModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">OPERATIONS</div>
+        <h2>New job</h2>
+        <p>Add a landscaping project.</p>
+      </div>
+      <button class="close-btn" data-close="jobModal">×</button>
+    </div>
+    <label for="jobName">Job name</label>
+    <input id="jobName" placeholder="e.g. Backyard renovation">
+    <label for="jobCustomer">Customer</label>
+    <input id="jobCustomer" placeholder="Customer name">
+    <label for="jobDate">Start date</label>
+    <input id="jobDate" type="date">
+    <label for="jobAmount">Job amount ($)</label>
+    <input id="jobAmount" type="number" min="0" step="0.01">
+    <label for="jobStatus">Status</label>
+    <select id="jobStatus">
+      <option value="Upcoming">Upcoming</option>
+      <option value="Active">Active</option>
+      <option value="Completed">Completed</option>
+    </select>
+    <div class="modal-actions">
+      <button class="secondary-btn" data-close="jobModal">Cancel</button>
+      <button class="primary-btn" id="saveJob">Save job</button>
+    </div>
+  </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div id="invoiceModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">FINANCIALS</div>
+        <h2>New invoice</h2>
+        <p>Record a customer invoice.</p>
+      </div>
+      <button class="close-btn" data-close="invoiceModal">×</button>
+    </div>
+    <label for="invoiceCustomer">Customer</label>
+    <input id="invoiceCustomer" placeholder="Customer name">
+    <label for="invoiceDate">Due date</label>
+    <input id="invoiceDate" type="date">
+    <label for="invoiceAmount">Amount ($)</label>
+    <input id="invoiceAmount" type="number" min="0.01" step="0.01">
+    <label for="invoiceStatus">Payment status</label>
+    <select id="invoiceStatus">
+      <option value="Unpaid">Unpaid</option>
+      <option value="Paid">Paid</option>
+    </select>
+    <div class="modal-actions">
+      <button class="secondary-btn" data-close="invoiceModal">Cancel</button>
+      <button class="primary-btn" id="saveInvoice">Save invoice</button>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div id="serviceModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-top">
+      <div>
+        <div class="eyebrow">BUSINESS CATALOG</div>
+        <h2>Add service</h2>
+        <p>Add a service your business provides.</p>
+      </div>
+      <button class="close-btn" data-close="serviceModal">×</button>
+    </div>
+    <label for="serviceName">Service name</label>
+    <input id="serviceName" placeholder="e.g. Lawn maintenance">
+    <label for="serviceDescription">Description</label>
+    <textarea id="serviceDescription" placeholder="Describe the service"></textarea>
+    <label for="servicePrice">Starting price ($)</label>
+    <input id="servicePrice" type="number" min="0" step="0.01">
+    <div class="modal-actions">
+      <button class="secondary-btn" data-close="serviceModal">Cancel</button>
+      <button class="primary-btn" id="saveService">Save service</button>
+    </div>
+  </div>
+</div>
+
 <script src="app.js" defer></script>
 </body>
 </html>
